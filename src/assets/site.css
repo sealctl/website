@@ -521,11 +521,10 @@ a :not(pre) > code, a > code { color: inherit; }
 .familiar p { margin: 0; color: var(--ink-2); }
 .familiar-end { text-align: center; font-weight: 600; color: var(--ink); margin: 24px 0 48px; }
 
-/* Home hero: one column, the two start steps side by side below the headline */
+/* Home hero: one column, the start card below the headline, its steps one under the other */
 .home-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 36px; }
 @media (min-width: 900px) { .home-hero { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
 .home-hero h1 em { display: block; }
 .home-hero .lede { margin-left: auto; margin-right: auto; max-width: 36em; }
 .home-hero .actions { justify-content: center; }
-.home-hero .start-card { width: 100%; max-width: 880px; text-align: left; }
-@media (min-width: 760px) { .home-hero .start-card ol { grid-template-columns: 1fr 1fr; gap: 32px; } }
+.home-hero .start-card { width: 100%; max-width: 560px; text-align: left; }
