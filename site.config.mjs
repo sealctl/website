@@ -26,6 +26,8 @@ export default {
   app: {
     appStore: "#",
     googlePlay: "#",
+    // Android APK on GitHub until the Google Play listing is live; links say "Android (APK)".
+    androidApk: "https://github.com/sealctl/app/releases/latest",
   },
 
   // docs/protocol.md revision that /crypto describes.
