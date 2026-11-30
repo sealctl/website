@@ -520,3 +520,12 @@ a :not(pre) > code, a > code { color: inherit; }
 .familiar .cmd-line { font: 500 0.85rem/1.4 var(--mono); background: var(--term-bg); color: var(--term-text); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
 .familiar p { margin: 0; color: var(--ink-2); }
 .familiar-end { text-align: center; font-weight: 600; color: var(--ink); margin: 24px 0 48px; }
+
+/* Home hero: one column, the two start steps side by side below the headline */
+.home-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 36px; }
+@media (min-width: 900px) { .home-hero { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+.home-hero h1 em { display: block; }
+.home-hero .lede { margin-left: auto; margin-right: auto; max-width: 36em; }
+.home-hero .actions { justify-content: center; }
+.home-hero .start-card { width: 100%; max-width: 880px; text-align: left; }
+@media (min-width: 760px) { .home-hero .start-card ol { grid-template-columns: 1fr 1fr; gap: 32px; } }
