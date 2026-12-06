@@ -311,7 +311,7 @@ Simple and honest, no third-party status service.
 
 Short sections, plain words. Placeholders (`seller.*` and `legal.*` in `site.config.mjs`) stay until the seller fills them in; nobody else fills them.
 
-1. **Who we are.** "sealctl is provided by Oleksii Pylypenko (the name links to oleksiyp.github.io), a natural person running unregistered activity (działalność nierejestrowana) in Poland. Correspondence address on request. Email: `privacy@sealctl.com`." Controller under GDPR. The home address is never published.
+1. **Who we are.** "sealctl is provided by `seller.name` (linked to `seller.url`), a natural person running unregistered activity (działalność nierejestrowana) in Poland. Correspondence address on request. Email: `privacy@sealctl.com`." Controller under GDPR. The home address is never published.
 2. **The short version.** No accounts, no analytics, no trackers, no advertising. The website sets no cookies. The relay stores public keys, machine names and an encrypted backup it cannot open. The relay's code stores and logs no IP address.
 3. **The website.** Served by Cloudflare, which processes IP addresses to deliver pages and stop attacks; we get no logs of visitors. No cookies. A chosen light or dark theme is remembered in the browser only, never sent to us. `/pay` loads Paddle.js, which sets the cookies and storage Paddle needs for checkout and fraud checks.
 4. **The relay** (`id="relay"`). Table of every item from the protocol, with purpose and retention:
