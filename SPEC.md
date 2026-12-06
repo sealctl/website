@@ -91,14 +91,14 @@ Front matter per page: `title`, `description`, `noindex` (optional), `scripts` (
 | `/privacy` | Privacy | Footer |
 | `/terms` | Terms | Footer |
 | `/refunds` | Refunds | Footer, pricing |
-| `/contact` | Contact and seller details | Footer |
+| `/contact` | Contact, who provides sealctl, and payments (Paddle) | Footer |
 | `/.well-known/security.txt` | Security contact (RFC 9116) | No |
 | `/card-a4.pdf`, `/card-letter.pdf` | Blank recovery card | Docs, How it works |
 | `/404.html` | Not found | No |
 
 Header: mark and `sealctl` wordmark, then How it works, Security, Pricing, Docs; GitHub link on the right. Below 720 px the nav collapses into a `<details>` menu (no JS).
 
-Footer: wordmark, Docs, Security, Cryptography, Status, GitHub, Terms, Privacy, Refunds, Contact; "Payments by Paddle" on the right; "© [year] [legal name]" on the second line.
+Footer: wordmark, Docs, Security, Cryptography, Status, GitHub, Terms, Privacy, Refunds, Contact; "Payments by Paddle" on the right; "© [year] [provider's name]" on the second line.
 
 Redirects (`_redirects`):
 
@@ -311,7 +311,7 @@ Simple and honest, no third-party status service.
 
 Short sections, plain words. Placeholders (`seller.*` and `legal.*` in `site.config.mjs`) stay until the seller fills them in; nobody else fills them.
 
-1. **Who we are.** "sealctl is made and sold by `[legal name]`, `[trading name, if any]`, `[address]`, Poland. `[NIP and REGON, if registered]`. Email: `privacy@sealctl.com`." Controller under GDPR.
+1. **Who we are.** "sealctl is provided by Oleksii Pylypenko (the name links to oleksiyp.github.io), a natural person running unregistered activity (działalność nierejestrowana) in Poland. Correspondence address on request. Email: `privacy@sealctl.com`." Controller under GDPR. The home address is never published.
 2. **The short version.** No accounts, no analytics, no trackers, no advertising. The website sets no cookies. The relay stores public keys, machine names and an encrypted backup it cannot open. The relay's code stores and logs no IP address.
 3. **The website.** Served by Cloudflare, which processes IP addresses to deliver pages and stop attacks; we get no logs of visitors. No cookies. A chosen light or dark theme is remembered in the browser only, never sent to us. `/pay` loads Paddle.js, which sets the cookies and storage Paddle needs for checkout and fraud checks.
 4. **The relay** (`id="relay"`). Table of every item from the protocol, with purpose and retention:
@@ -343,7 +343,7 @@ Short sections, plain words. Placeholders (`seller.*` and `legal.*` in `site.con
 
 ### Terms `/terms`
 
-1. **Who.** Seller block as in Privacy, plus `support@sealctl.com`.
+1. **Who.** Provider as in Privacy, plus `support@sealctl.com`. Then: the licence is sold by Paddle.com Market Limited and its affiliates, reseller and merchant of record; the purchase contract is with Paddle and Paddle's buyer terms apply to the payment; the software and the relay are provided by us.
 2. **What sealctl is.** Free software (CLI under MIT, app under AGPL-3.0) and a free relay service. The licences on GitHub govern the software; these terms govern the relay and the paid licence.
 3. **Using the relay.** No account. Technical requirements: a supported OS, the app on iOS or Android with a device passcode, an internet connection. Fair use: 5,000 calls a day per phone for everyone. Don't attack, overload or misuse it; don't use it for anything unlawful.
 4. **The licence.** $5.99 once per person, or per seat. What it gives: it stops the request to pay and keeps sealctl running. Bought through Paddle, our reseller and merchant of record; Paddle's buyer terms apply to the purchase. A licence is tied to a phone identity and moves with a change of words. A licence never stands between you and your keys, restore, the words or `sealctl recover`.
@@ -362,7 +362,7 @@ Short sections, plain words. Placeholders (`seller.*` and `legal.*` in `site.con
 
 ### Contact `/contact`
 
-Support `support@sealctl.com` (licences, invoices, refunds, questions); bugs and feature requests on GitHub issues; security: advisory link and `security@sealctl.com`; privacy requests `privacy@sealctl.com`. Seller block. "We answer within two working days." `[confirm]`
+Support `support@sealctl.com` (licences, invoices, refunds, questions); bugs and feature requests on GitHub issues; security: advisory link and `security@sealctl.com`; privacy requests `privacy@sealctl.com`. "Who provides sealctl": a table with name (a natural person), form (unregistered activity, Poland, for the start-up phase), correspondence address on request, email; then "Payments": Paddle.com Market Limited sells the licence as reseller and merchant of record (checkout, invoices, VAT, refunds). "We answer within two working days." `[confirm]`
 
 ### `/.well-known/security.txt`
 
