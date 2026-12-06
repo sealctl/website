@@ -362,7 +362,7 @@ Short sections, plain words. Placeholders (`seller.*` and `legal.*` in `site.con
 
 ### Contact `/contact`
 
-Support `support@sealctl.com` (licences, invoices, refunds, questions); bugs and feature requests on GitHub issues; security: advisory link and `security@sealctl.com`; privacy requests `privacy@sealctl.com`. "Who provides sealctl": a table with name (a natural person), form (unregistered activity, Poland, for the start-up phase), correspondence address on request, email; then "Payments": Paddle.com Market Limited sells the licence as reseller and merchant of record (checkout, invoices, VAT, refunds). "We answer within two working days." `[confirm]`
+Support `support@sealctl.com` (licences, invoices, refunds, questions); bugs and feature requests on GitHub issues; security: advisory link and `security@sealctl.com`; privacy requests `privacy@sealctl.com`. "Who provides sealctl": a table with name (a natural person), form (unregistered activity, Poland), correspondence address on request, email; then "Payments": Paddle.com Market Limited sells the licence as reseller and merchant of record (checkout, invoices, VAT, refunds). "We answer within two working days." `[confirm]`
 
 ### `/.well-known/security.txt`
 
