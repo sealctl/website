@@ -98,6 +98,10 @@ The site never states protocol details that protocol.md does not.
   commits or pull requests. The staging relay's hostname is private. Public contact is
   `support@sealctl.com`; a public postal address, when one is required, is the business address
   in `site.config.mjs`, never a home address.
+- One exception, decided by the owner: the provider's name and personal-site link
+  (`seller.name`, `seller.url` in `site.config.mjs`) appear on Privacy, Terms, Contact and in the
+  footer, as consumer law requires. The correspondence address stays "on request"; a home
+  address, personal email or phone number never appears.
 - No analytics, trackers, cookies or third-party requests on any page except Paddle on `/pay`.
 
 ## Commits and pull requests (also for @claude)

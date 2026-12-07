@@ -48,7 +48,7 @@ The site is written as for a released product, in the present tense. Everything 
 | --- | --- | --- |
 | `app.appStore`, `app.googlePlay` | Store links (App Store on Home, Install and Docs; now `#`) | Once the app is published |
 | `app.androidApk` | "Android (APK)" links on Home, Install and Docs: the latest GitHub release of `sealctl/app` | Set; switch the links back to `app.googlePlay` when the Play listing is live |
-| `seller.legalName`, `tradingName`, `address`, `registration` | Privacy, Terms, Contact, footer | The seller |
+| `seller.name`, `url`, `form`, `address` | Privacy, Terms, Contact, footer (filled: a natural person, unregistered activity in Poland, address on request) | The seller |
 | `legal.privacyVersion`, `legal.termsVersion` | Version dates of Privacy and Terms | The seller |
 | `legal.emailRetention`, `legal.emailProvider` | Privacy | The seller |
 | `legal.refundDays` | Refunds | The seller |

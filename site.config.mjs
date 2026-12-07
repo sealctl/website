@@ -56,12 +56,14 @@ export default {
     privacy: "privacy@sealctl.com",
   },
 
-  // Filled in by the seller only. Shown as visible placeholders until then.
+  // Who provides sealctl. Filled in by the seller only. A natural person running unregistered
+  // activity in Poland; the correspondence address is given on request, never published.
+  // Paddle sells the licence as merchant of record (see the Terms and Contact pages).
   seller: {
-    legalName: "[Seller legal name]",
-    tradingName: "[Trading name, if any]",
-    address: "[Seller address], Poland",
-    registration: "[NIP and REGON, if registered]",
+    name: "Oleksii Pylypenko",
+    url: "https://oleksiyp.github.io/",
+    form: "unregistered activity (działalność nierejestrowana) in Poland",
+    address: "on request",
   },
 
   // Legal and support details, filled in by the seller (with a lawyer where noted).
