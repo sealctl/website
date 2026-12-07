@@ -41,10 +41,13 @@ scripts: [copy]
     </div>
   </section>
 
-  <section class="section" aria-labelledby="problem-title">
-    <h2 id="problem-title" class="home-h">Your keys sit on disk, readable.</h2>
-    <div class="ba">
-      <figure class="ba-side ba-before">
+  <div class="zz">
+    <section class="zz-row" aria-labelledby="problem-title">
+      <div class="zz-text">
+        <h2 id="problem-title">Your keys sit on disk, readable.</h2>
+        <p><code>.env</code>, <code>~/.ssh</code> and <code>~/.aws</code>: any script, package or AI agent you run can read them.</p>
+      </div>
+      <figure class="zz-pic">
         <p class="ba-tag">Today</p>
         <div class="files" role="img" aria-label="Three files in plain text: a .env file with API keys, an SSH private key and AWS credentials.">
           <div class="file">
@@ -65,13 +68,37 @@ scripts: [copy]
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Any package</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M9 17h6"/></svg>Any AI agent</li>
         </ul>
-        <figcaption>Anything you run can read them.</figcaption>
       </figure>
+    </section>
 
-      <div class="ba-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <section class="zz-row zz-flip" aria-labelledby="familiar-title">
+      <div class="zz-text">
+        <h2 id="familiar-title">Sound familiar?</h2>
+        <ul class="leaks">
+          <li><span class="cmd-chip"><span class="t-prompt">$ </span>cat .env</span><span>Your AI agent read <code>.env</code> to debug. Now the key is in the chat.</span></li>
+          <li><span class="cmd-chip"><span class="t-prompt">$ </span>npm install</span><span>A package's install script read <code>~/.aws/credentials</code>.</span></li>
+          <li><span class="cmd-chip"><span class="t-prompt">$ </span>git push</span><span><code>.env</code> slipped into a commit, and the key went with it.</span></li>
+        </ul>
+        <p class="zz-end">With sealctl, the keys aren't in those files any more.</p>
+      </div>
+      <figure class="zz-pic">
+        <div class="terminal" role="img" aria-label="An AI agent's terminal: it runs cat .env and both API keys appear in its output.">
+          <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><b>claude · ~/dev/shop</b></div>
+<pre><span class="t-prompt">$ </span>cat .env
+OPENAI_API_KEY=<span class="t-leak">sk-proj-8fQ2…</span>
+STRIPE_SECRET_KEY=<span class="t-leak">sk_live_51Nx…</span></pre>
+        </div>
+      </figure>
+    </section>
 
-      <figure class="ba-side ba-after">
+    <section class="zz-row" aria-labelledby="lock-title">
+      <div class="zz-text">
+        <h2 id="lock-title">sealctl locks them.</h2>
+        <p>Locked on disk. One tap on your phone opens them for the command that asked.</p>
+      </div>
+      <figure class="zz-pic">
         <p class="ba-tag ba-tag-ok">With sealctl</p>
+        <div class="cmd-chip cmd-chip-block" role="img" aria-label="sealctl scan: Sealed 3 keys; references left behind."><span class="t-prompt">$ </span>sealctl scan<br><span class="t-ok">Sealed 3 keys</span>; references left behind.</div>
         <div class="files" role="img" aria-label="The same secrets, each marked Locked, with their values hidden.">
           <div class="file file-locked">
             <div class="file-name">.env <span class="lock-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked</span></div>
@@ -91,112 +118,89 @@ scripts: [copy]
           <span class="tap-text">Allow <code>OPENAI_API_KEY</code>?</span>
           <span class="tap-btn">Allow</span>
         </div>
-        <figcaption>Locked on disk. One tap on your phone opens them.</figcaption>
       </figure>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-flush" aria-labelledby="familiar-title">
-    <h2 id="familiar-title" class="home-h">Sound familiar?</h2>
-    <div class="grid grid-3 familiar">
-      <div class="card">
-        <div class="cmd-line"><span class="t-prompt">$ </span>cat .env</div>
-        <p>Your AI agent read <code>.env</code> to debug. Now the key is in the chat.</p>
+    <section class="zz-row zz-flip" aria-labelledby="phone-title">
+      <div class="zz-text">
+        <h2 id="phone-title">Your phone asks.</h2>
+        <p>Allow for the work session, or once. Or Deny.</p>
       </div>
-      <div class="card">
-        <div class="cmd-line"><span class="t-prompt">$ </span>npm install</div>
-        <p>A package's install script read <code>~/.aws/credentials</code>.</p>
-      </div>
-      <div class="card">
-        <div class="cmd-line"><span class="t-prompt">$ </span>git push</div>
-        <p><code>.env</code> slipped into a commit, and the key went with it.</p>
-      </div>
-    </div>
-    <p class="familiar-end">With sealctl, the keys aren't in those files any more.</p>
-  </section>
-
-  <section class="section section-flush" aria-labelledby="steps-title">
-    <h2 id="steps-title" class="home-h">Three steps. <em>One tap.</em></h2>
-    <ol class="steps">
-      <li class="step">
-        <h3><span class="step-n" aria-hidden="true">1</span>Lock your secrets</h3>
-        <div class="step-pic">
-          <div class="terminal">
-            <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><b>~/dev/shop</b></div>
-<pre><span class="t-prompt">$ </span>sealctl scan
-Seal 3 keys? [y/N] <span class="t-key">y</span>
-<span class="t-ok">Sealed 3 keys</span>; references left behind.</pre>
+      <figure class="zz-pic">
+        <div class="phone">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="approval">
+            <p class="approval-state">WAITING · 0:12</p>
+            <p class="approval-title">Allow <code>OPENAI_API_KEY</code>?</p>
+            <dl class="facts">
+              <dt>For</dt><dd>npm run deploy</dd>
+              <dt>In</dt><dd>~/dev/shop</dd>
+              <dt>From</dt><dd>dev@mbp.example.com · claude</dd>
+            </dl>
+            <span class="btn btn-primary fake-btn">Allow for this session</span>
+            <span class="btn btn-ghost fake-btn">Allow once</span>
+            <span class="text-btn">Deny</span>
           </div>
         </div>
-        <p>Keys move into an encrypted store.</p>
-      </li>
-      <li class="step">
-        <h3><span class="step-n" aria-hidden="true">2</span>Your phone asks</h3>
-        <div class="step-pic">
-          <div class="phone">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="approval">
-              <p class="approval-state">WAITING · 0:12</p>
-              <p class="approval-title">Allow <code>OPENAI_API_KEY</code>?</p>
-              <dl class="facts">
-                <dt>For</dt><dd>npm test</dd>
-                <dt>In</dt><dd>~/dev/shop</dd>
-                <dt>From</dt><dd>dev@mbp.example.com · claude</dd>
-              </dl>
-              <span class="btn btn-primary fake-btn">Allow for this session</span>
-              <span class="btn btn-ghost fake-btn">Allow once</span>
-              <span class="text-btn">Deny</span>
-            </div>
-          </div>
-        </div>
-        <p>Tap <strong>Allow</strong>: for the work session, or once.</p>
-      </li>
-      <li class="step">
-        <h3><span class="step-n" aria-hidden="true">3</span>The command gets the key</h3>
-        <div class="step-pic">
-          <div class="terminal">
-            <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><b>claude · ~/dev/shop</b></div>
-<pre><span class="t-prompt">$ </span>sealctl run -- npm test
+      </figure>
+    </section>
+
+    <section class="zz-row" aria-labelledby="agent-title">
+      <div class="zz-text">
+        <h2 id="agent-title">The agent sees <code>****</code>.</h2>
+        <p>The command gets the key; the agent's output shows <code>****</code>. Asking sealctl to print a key is refused. <a href="/docs#ai-limits">Limits</a></p>
+      </div>
+      <figure class="zz-pic">
+        <div class="terminal">
+          <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><b>claude · ~/dev/shop</b></div>
+<pre><span class="t-prompt">$ </span>sealctl run -- npm run deploy
 <span class="t-dim">sealctl: OPENAI_API_KEY ← shop/openai-api-key</span>
 <span class="t-key">Waiting for your phone</span>
-      Tests  <span class="t-ok">19 passed</span> (19)</pre>
-          </div>
-        </div>
-        <p>The agent sees only <code>****</code>. <a href="/docs#ai-limits">Limits</a></p>
-      </li>
-    </ol>
-    <ul class="chips" aria-label="Also">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked when you leave</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Every use listed on your phone</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M9 17h6"/></svg>Claude Code, Codex, Cursor and more</li>
-    </ul>
-  </section>
+Using OPENAI_API_KEY=****
+<span class="t-ok">✓ deployed</span>
 
-  <section class="section" aria-labelledby="locks-title">
-    <h2 id="locks-title" class="home-h">What it locks</h2>
-    <ul class="locks">
-      <li>
-        <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span>
-        <strong>API tokens</strong><span class="mono">.env files</span>
-      </li>
-      <li>
-        <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span>
-        <strong>SSH keys</strong><span>and git signing</span>
-      </li>
-      <li>
-        <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span>
-        <strong>Cloud credentials</strong><span>AWS, git tokens</span>
-      </li>
-      <li>
-        <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 14h18"/><circle cx="17" cy="16.5" r="0.6"/></svg></span>
-        <strong>Encrypted disks</strong><span>APFS, LUKS</span>
-      </li>
-      <li>
-        <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></svg></span>
-        <strong>Backups</strong><span>restic, to S3, R2, B2</span>
-      </li>
-    </ul>
-  </section>
+<span class="t-prompt">$ </span>sealctl secret get shop/openai-api-key
+<span>sealctl: Not inside an AI agent: sealctl secret get. Use <span class="nowrap">sealctl run -- &lt;command&gt;.</span></span></pre>
+        </div>
+      </figure>
+    </section>
+
+    <section class="zz-row zz-flip" aria-labelledby="locks-title">
+      <div class="zz-text">
+        <h2 id="locks-title">What it locks</h2>
+        <p>API tokens, SSH keys and signed git commits, cloud credentials, encrypted disks, backups.</p>
+        <ul class="chips" aria-label="Also">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked when you leave</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Every use listed on your phone</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M9 17h6"/></svg>Claude Code, Codex, Cursor and more</li>
+        </ul>
+      </div>
+      <figure class="zz-pic">
+        <ul class="locks">
+          <li>
+            <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span>
+            <strong>API tokens</strong><span class="mono">.env files</span>
+          </li>
+          <li>
+            <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span>
+            <strong>SSH keys</strong><span>and git signing</span>
+          </li>
+          <li>
+            <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span>
+            <strong>Cloud credentials</strong><span>AWS, git tokens</span>
+          </li>
+          <li>
+            <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 14h18"/><circle cx="17" cy="16.5" r="0.6"/></svg></span>
+            <strong>Encrypted disks</strong><span>APFS, LUKS</span>
+          </li>
+          <li>
+            <span class="picto-wrap" aria-hidden="true"><svg class="picto" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></svg></span>
+            <strong>Backups</strong><span>restic, to S3, R2, B2</span>
+          </li>
+        </ul>
+      </figure>
+    </section>
+  </div>
 </div>
 
 <section class="band" aria-labelledby="trust-title">
