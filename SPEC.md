@@ -91,14 +91,14 @@ Front matter per page: `title`, `description`, `noindex` (optional), `scripts` (
 | `/privacy` | Privacy | Footer |
 | `/terms` | Terms | Footer |
 | `/refunds` | Refunds | Footer, pricing |
-| `/contact` | Contact and seller details | Footer |
+| `/contact` | Contact, who provides sealctl, and payments (Paddle) | Footer |
 | `/.well-known/security.txt` | Security contact (RFC 9116) | No |
 | `/card-a4.pdf`, `/card-letter.pdf` | Blank recovery card | Docs, How it works |
 | `/404.html` | Not found | No |
 
 Header: mark and `sealctl` wordmark, then How it works, Security, Pricing, Docs; GitHub link on the right. Below 720 px the nav collapses into a `<details>` menu (no JS).
 
-Footer: wordmark, Docs, Security, Cryptography, Status, GitHub, Terms, Privacy, Refunds, Contact; "Payments by Paddle" on the right; "© [year] [legal name]" on the second line.
+Footer: wordmark, Docs, Security, Cryptography, Status, GitHub, Terms, Privacy, Refunds, Contact; "Payments by Paddle" on the right; "© [year] [provider's name]" on the second line.
 
 Redirects (`_redirects`):
 
@@ -118,16 +118,21 @@ Copy below is direction, not final text. Headlines marked "copy" are approved wo
 
 ### Home `/`
 
-Follows the approved example: hero text beside a start card, a live product scene, a six-card grid, then trust and price bands.
+Readable in about 30 seconds: the hero and a start card, then six rows that each pair a short text with one picture, then the trust and price bands. Rows alternate sides (text left and picture right, then picture left and text right); below 900 px each row stacks, text first. Row headlines of eight words or fewer and one or two short lines each; pictures (styled HTML and inline SVG) carry the rest.
 
 1. **No status strip.** The site reads as for a released product, in the present tense: no "in development", "coming soon" or "Planned" labels. Features the specs don't design are left out, not labelled. The site never mentions releases before 0.7.0.
-2. **Hero.** Eyebrow "Secrets for AI coding agents". H1 (copy): "Your agents run the code. *Your phone holds the keys.*" Lede (copy): "sealctl keeps API keys, SSH keys and backup passwords off your disk. When an agent needs one, your phone asks, you tap **Allow**, and the key goes into that one command. The agent never sees it, and it never lands in a transcript or a `.env` file." Buttons: Get started (to the start card), How it works.
-3. **Start card** "Start in two minutes": step 1 `brew install sealctl/tap/sealctl` with a Copy button, and "Other systems" linking to `/install`; step 2 "Get the phone app, then run `sealctl pair` and scan the code" with App Store and Google Play links (`app.appStore`, `app.googlePlay` in `site.config.mjs`). Fine print: "Free, no account."
-4. **Scene.** A terminal where an agent runs `sealctl run -- npm test`, shows "Waiting for your phone", then the tests pass; beside it the phone's approval card. The terminal is real CLI output, pasted from a real run. The phone card is a screenshot of the real app as soon as it exists; until then an HTML rendering that matches the app spec's card text exactly.
-5. **Six cards** (copy): Agents use the key without seeing it · One tap, or none at your desk · Locked when you leave · 24 words on paper · Volumes and backups too · Nothing goes missing silently.
-6. **Trust band.** H2 (copy): "If we disappear, *your keys don't.*" Lede: "Everything sealctl protects opens from your 24 words with the open-source command line tool. And `sealctl unseal --all` hands it all back under passwords of your own whenever you want to leave. No server, account or subscription stands between you and your data." Four proofs: Open source (MIT CLI, AGPL app, public protocol); The relay sees sealed data (what it keeps, link to `/privacy#relay`); Security reports (GitHub private advisories, first answer in three working days); Payments by Paddle. Beside it: the recovery card illustration with three handwritten words.
-7. **Price band.** H2 (copy): "Free to use. *$5.99 once* if it earns its place." Bullets: employer can pay with a VAT invoice; teams buy seats and share one code; no subscription, no ads, no trackers. Beside it: the `sealctl buy` terminal.
-8. Footer.
+2. **Hero.** Eyebrow "Stop secrets being stolen from your dev machine" (also the page title). H1: "Lock the secrets on your computer. *Unlock them with one tap on your phone.*" Lede: "sealctl encrypts your API tokens, SSH keys, disks and backups. AI coding agents can use the keys but never see them." No jargon in the hero (no session, relay, derived keys). Buttons: Get started (to the start card), How it works.
+3. **Start card** "Start in two minutes": step 1 `brew install sealctl/tap/sealctl` with a Copy button, and "Other systems" linking to `/install`; step 2 "Get the phone app, then run `sealctl pair` and scan the code" with App Store and Android (APK) links (`app.appStore`, `app.androidApk` in `site.config.mjs`; the APK link goes to the latest GitHub release of `sealctl/app` until the Google Play listing is live). Fine print: "Free, no account."
+4. **Rows** (text beside one picture, sides alternating). Terminal lines are real CLI output, shortened.
+   1. "Your keys sit on disk, readable." `.env`, `~/.ssh` and `~/.aws`: any script, package or AI agent you run can read them. Picture: "Today", a `.env` file, an SSH private key and AWS credentials in plain text (short, truncated example values) and the chips Any script · Any package · Any AI agent.
+   2. "Sound familiar?" Three one-liners, each led by its command: `cat .env` (your AI agent read `.env` to debug; now the key is in the chat), `npm install` (a package's install script read `~/.aws/credentials`), `git push` (`.env` slipped into a commit). Closing line: "With sealctl, the keys aren't in those files any more." Picture: an agent's terminal (`claude · ~/dev/shop`) where `cat .env` prints the keys.
+   3. "sealctl locks them." Locked on disk; one tap on your phone opens them for the command that asked. Picture: "With sealctl", `sealctl scan` and `Sealed 3 keys; references left behind.`, the same secrets marked Locked with values shown as `****`, and a phone notification with **Allow**.
+   4. "Your phone asks." Allow for the work session, or once. Or Deny. Picture: the approval card (a screenshot of the real app as soon as it exists, until then an HTML rendering that matches the app spec's card text exactly).
+   5. "The agent sees `****`." The command gets the key; the agent's output shows `****`; asking sealctl to print a key is refused; link to the limits (`/docs#ai-limits`). Picture: an agent's terminal: `sealctl run -- npm run deploy` (`sealctl: OPENAI_API_KEY ← shop/openai-api-key`, `Waiting for your phone`, a line with `****`, deployed), then `sealctl secret get shop/openai-api-key` and the CLI's refusal inside an agent (`sealctl: Not inside an AI agent: sealctl secret get. Use sealctl run -- <command>.`).
+   6. "What it locks": API tokens, SSH keys and signed git commits, cloud credentials, encrypted disks, backups; chips: Locked when you leave · Every use listed on your phone · the supported agents. Picture: five tiles: API tokens (`.env` files) · SSH keys and git signing · Cloud credentials (AWS, git tokens) · Encrypted disks (APFS, LUKS) · Backups (restic). Only what the command line tool does.
+5. **Trust band.** H2 (copy): "If we disappear, *your keys don't.*" One line: your 24 words on paper open everything with the open-source command line tool, with no phone, server or company. Links: Open source, What the relay keeps (`/privacy#relay`), Security. Beside it: the recovery card illustration with three handwritten words.
+6. **Price band.** H2 (copy): "Free to use. *$5.99 once* if it earns its place." One line: everything works without paying; no subscription, ads or trackers. Beside it three tiles: Free; $5.99 once; a year free for feedback in `sealctl buy`. Link to Pricing.
+7. Footer.
 
 Changes from the example, decided here:
 
@@ -310,7 +315,7 @@ Simple and honest, no third-party status service.
 
 Short sections, plain words. Placeholders (`seller.*` and `legal.*` in `site.config.mjs`) stay until the seller fills them in; nobody else fills them.
 
-1. **Who we are.** "sealctl is made and sold by `[legal name]`, `[trading name, if any]`, `[address]`, Poland. `[NIP and REGON, if registered]`. Email: `privacy@sealctl.com`." Controller under GDPR.
+1. **Who we are.** "sealctl is provided by `seller.name` (linked to `seller.url`), a natural person running unregistered activity (działalność nierejestrowana) in Poland. Correspondence address on request. Email: `privacy@sealctl.com`." Controller under GDPR. The home address is never published.
 2. **The short version.** No accounts, no analytics, no trackers, no advertising. The website sets no cookies. The relay stores public keys, machine names and an encrypted backup it cannot open. The relay's code stores and logs no IP address. Feedback and "I'd buy it" from `sealctl buy` are kept with the phone's id, never a name or email.
 3. **The website.** Served by Cloudflare, which processes IP addresses to deliver pages and stop attacks; we get no logs of visitors. No cookies. A chosen light or dark theme is remembered in the browser only, never sent to us. `/pay` loads Paddle.js, which sets the cookies and storage Paddle needs for checkout and fraud checks.
 4. **The relay** (`id="relay"`). Table of every item from the protocol, with purpose and retention:
@@ -347,7 +352,7 @@ Short sections, plain words. Placeholders (`seller.*` and `legal.*` in `site.con
 
 ### Terms `/terms`
 
-1. **Who.** Seller block as in Privacy, plus `support@sealctl.com`.
+1. **Who.** Provider as in Privacy, plus `support@sealctl.com`. Then: the licence is sold by Paddle.com Market Limited and its affiliates, reseller and merchant of record; the purchase contract is with Paddle and Paddle's buyer terms apply to the payment; the software and the relay are provided by us.
 2. **What sealctl is.** Free software (CLI under MIT, app under AGPL-3.0) and a free relay service. The licences on GitHub govern the software; these terms govern the relay and the paid licence.
 3. **Using the relay.** No account. Technical requirements: a supported OS, the app on iOS or Android with a device passcode, an internet connection. Fair use: 5,000 calls a day per phone for everyone. Don't attack, overload or misuse it; don't use it for anything unlawful.
 4. **The licence.** $5.99 once per person, or per seat. What it gives: it stops the request to pay and keeps sealctl running. Bought through Paddle, our reseller and merchant of record; Paddle's buyer terms apply to the purchase. A licence is tied to a phone identity and moves with a change of words. A licence never stands between you and your keys, restore, the words or `sealctl recover`.
@@ -366,7 +371,7 @@ Short sections, plain words. Placeholders (`seller.*` and `legal.*` in `site.con
 
 ### Contact `/contact`
 
-Support `support@sealctl.com` (licences, invoices, refunds, questions); bugs and feature requests on GitHub issues; security: advisory link and `security@sealctl.com`; privacy requests `privacy@sealctl.com`. Seller block. "We answer within two working days." `[confirm]`
+Support `support@sealctl.com` (licences, invoices, refunds, questions); bugs and feature requests on GitHub issues; security: advisory link and `security@sealctl.com`; privacy requests `privacy@sealctl.com`. "Who provides sealctl": a table with name (a natural person), form (unregistered activity, Poland), correspondence address on request, email; then "Payments": Paddle.com Market Limited sells the licence as reseller and merchant of record (checkout, invoices, VAT, refunds). "We answer within two working days." `[confirm]`
 
 ### `/.well-known/security.txt`
 

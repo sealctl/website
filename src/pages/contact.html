@@ -21,11 +21,19 @@ bodyClass: legal
         </tbody>
       </table>
     </div>
-    <h2 id="seller">Seller</h2>
-    <p><span class="placeholder">{{seller.legalName}}</span><br>
-    <span class="placeholder">{{seller.tradingName}}</span><br>
-    <span class="placeholder">{{seller.address}}</span><br>
-    <span class="placeholder">{{seller.registration}}</span></p>
-    <p>Payments are handled by Paddle, our reseller and merchant of record.</p>
+    <h2 id="seller">Who provides sealctl</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Service provider</caption>
+        <tbody>
+          <tr><th scope="row">Name</th><td><a href="{{seller.url}}">{{seller.name}}</a>, a natural person</td></tr>
+          <tr><th scope="row">Form</th><td>Unregistered activity (działalność nierejestrowana), Poland</td></tr>
+          <tr><th scope="row">Correspondence address</th><td>{{seller.address}}</td></tr>
+          <tr><th scope="row">Email</th><td><code>{{email.support}}</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="payments">Payments</h2>
+    <p>Licences are sold by Paddle.com Market Limited, our reseller and merchant of record. Paddle runs the checkout, issues invoices and receipts, collects VAT or sales tax, and handles refunds and payment questions. The software and the relay are provided by the person named above.</p>
   </div>
 </div>

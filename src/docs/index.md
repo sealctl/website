@@ -33,7 +33,7 @@ Upgrading needs no extra step. The background daemon notices a new version and r
 
 ### The phone app {#app}
 
-The sealctl app for iPhone and Android holds your words and answers requests. Get it on the [App Store]({{app.appStore}}) or [Google Play]({{app.googlePlay}}). Its source is at [github.com/sealctl/app]({{github.app}}).
+The sealctl app for iPhone and Android holds your words and answers requests. Get it on the [App Store]({{app.appStore}}) or as an [Android APK]({{app.androidApk}}). Its source is at [github.com/sealctl/app]({{github.app}}).
 
 The app needs a screen lock or passcode. It has no account, no analytics and no ads, and it never shows a price.
 
