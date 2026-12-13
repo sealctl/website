@@ -12,10 +12,10 @@
     "check:external": "linkinator dist --recurse --clean-urls"
   },
   "devDependencies": {
-    "html-validate": "11.24.0",
+    "html-validate": "11.26.0",
     "linkinator": "8.1.0",
-    "marked": "18.3.0",
-    "wrangler": "4.169.1"
+    "marked": "18.4.0",
+    "wrangler": "4.171.0"
   },
   "dependencies": {
     "qrcode-generator": "1.5.2"
