@@ -502,7 +502,7 @@ description: The specialist page: sealctl's whole cryptographic design, with der
           <tr><td>Phone identity</td><td><code>derive(root, "phone:identity")</code></td><td>Phone, readable after first unlock</td><td>Until the words change</td></tr>
           <tr><td>Pairing key</td><td>Random, on the machine</td><td>OS keychain or a 0600 file</td><td>Until unpaired</td></tr>
           <tr><td>One-time key</td><td>Random, per request</td><td>Machine memory</td><td>One request</td></tr>
-          <tr><td>Store key and file keys</td><td><code>derive(root, "secrets:&lt;store-id&gt;")</code>; file keys from the store key</td><td>Machine memory</td><td>The session: idle allowance, hard stop at 02:00 or 24 h</td></tr>
+          <tr><td>Store key and file keys</td><td><code>derive(root, "secrets:&lt;store-id&gt;")</code>; file keys from the store key</td><td>Machine memory</td><td>The session: idle allowance, hard stop 24 h after the first approval</td></tr>
           <tr><td>Own-approval key</td><td><code>derive(root, "secret:&lt;file-id&gt;")</code></td><td>Machine memory</td><td>One command</td></tr>
           <tr><td>Volume key</td><td><code>derive(root, "volume:&lt;volume-id&gt;")</code></td><td>Machine memory</td><td>While mounted</td></tr>
           <tr><td>Backup key</td><td><code>derive(root, "backup:&lt;repository-id&gt;")</code></td><td>Machine memory</td><td>While the session is Open, for backups</td></tr>
@@ -512,35 +512,41 @@ description: The specialist page: sealctl's whole cryptographic design, with der
     </div>
     <figure class="diagram dg-box-single">
 <svg class="dg dg-single" viewBox="0 0 320 204" width="320" height="204" role="img" aria-labelledby="day-t day-d">
-<title id="day-t">When the store key exists in machine memory over one workday</title>
-<desc id="day-d">Locked until 09:00. One tap at 09:00 opens the session and the store key is in machine memory from 09:00 to 14:00. Leaving for lunch at 14:00 locks it. Back at the desk at 15:00 it reopens by itself and stays until going home at 19:00, which locks it. The 02:00 hard stop resets the credit.</desc>
+<title id="day-t">When the store key exists in machine memory over one workday, up to the hard stop the next morning</title>
+<desc id="day-d">Locked until 09:00. One tap at 09:00 opens the session and the store key is in machine memory from 09:00 to 14:00. Leaving for lunch at 14:00 locks it. Back at the desk at 15:00 it reopens by itself and stays until going home at 19:00, which locks it. The hard stop at 09:00 the next day, 24 hours after the first tap, resets the credit.</desc>
 <text x="16" y="22" class="t-m t-b t-sans">Store key in machine memory</text>
 <rect x="16" y="40" width="288" height="30" rx="4" class="bar-off"/>
-<rect x="57.14285714285714" y="40" width="68.57142857142857" height="30" rx="4" class="bar"/>
-<rect x="139.42857142857142" y="40" width="54.85714285714286" height="30" rx="4" class="bar"/>
-<text x="91.42857142857142" y="92" class="t-m" text-anchor="middle">Open</text>
-<text x="166.85714285714283" y="92" class="t-m" text-anchor="middle">Open</text>
+<rect x="44.8" y="40" width="48" height="30" rx="4" class="bar"/>
+<rect x="102.4" y="40" width="38.4" height="30" rx="4" class="bar"/>
+<text x="68.8" y="92" class="t-m" text-anchor="middle">Open</text>
+<text x="121.6" y="92" class="t-m" text-anchor="middle">Open</text>
 <line x1="16" y1="70" x2="16" y2="76" class="tick"/>
 <text x="16" y="116" class="t-m t-ink2" text-anchor="middle">06</text>
-<line x1="57.14285714285714" y1="70" x2="57.14285714285714" y2="76" class="tick"/>
-<text x="57.14285714285714" y="116" class="t-m t-ink2" text-anchor="middle">09</text>
-<line x1="98.28571428571428" y1="70" x2="98.28571428571428" y2="76" class="tick"/>
-<text x="98.28571428571428" y="116" class="t-m t-ink2" text-anchor="middle">12</text>
-<line x1="139.42857142857142" y1="70" x2="139.42857142857142" y2="76" class="tick"/>
-<text x="139.42857142857142" y="116" class="t-m t-ink2" text-anchor="middle">15</text>
-<line x1="180.57142857142856" y1="70" x2="180.57142857142856" y2="76" class="tick"/>
-<text x="180.57142857142856" y="116" class="t-m t-ink2" text-anchor="middle">18</text>
-<line x1="221.71428571428572" y1="70" x2="221.71428571428572" y2="76" class="tick"/>
-<text x="221.71428571428572" y="116" class="t-m t-ink2" text-anchor="middle">21</text>
-<line x1="262.85714285714283" y1="70" x2="262.85714285714283" y2="76" class="tick"/>
-<text x="262.85714285714283" y="116" class="t-m t-ink2" text-anchor="middle">00</text>
+<line x1="44.8" y1="70" x2="44.8" y2="76" class="tick"/>
+<text x="44.8" y="116" class="t-m t-ink2" text-anchor="middle">09</text>
+<line x1="73.6" y1="70" x2="73.6" y2="76" class="tick"/>
+<text x="73.6" y="116" class="t-m t-ink2" text-anchor="middle">12</text>
+<line x1="102.4" y1="70" x2="102.4" y2="76" class="tick"/>
+<text x="102.4" y="116" class="t-m t-ink2" text-anchor="middle">15</text>
+<line x1="131.2" y1="70" x2="131.2" y2="76" class="tick"/>
+<text x="131.2" y="116" class="t-m t-ink2" text-anchor="middle">18</text>
+<line x1="160" y1="70" x2="160" y2="76" class="tick"/>
+<text x="160" y="116" class="t-m t-ink2" text-anchor="middle">21</text>
+<line x1="188.8" y1="70" x2="188.8" y2="76" class="tick"/>
+<text x="188.8" y="116" class="t-m t-ink2" text-anchor="middle">00</text>
+<line x1="217.6" y1="70" x2="217.6" y2="76" class="tick"/>
+<text x="217.6" y="116" class="t-m t-ink2" text-anchor="middle">03</text>
+<line x1="246.4" y1="70" x2="246.4" y2="76" class="tick"/>
+<text x="246.4" y="116" class="t-m t-ink2" text-anchor="middle">06</text>
+<line x1="275.2" y1="70" x2="275.2" y2="76" class="tick"/>
+<text x="275.2" y="116" class="t-m t-ink2" text-anchor="middle">09</text>
 <line x1="304" y1="70" x2="304" y2="76" class="tick"/>
-<text x="304" y="116" class="t-m t-ink2" text-anchor="middle">03</text>
-<line x1="290.2857142857143" y1="32" x2="290.2857142857143" y2="78" class="line-secret"/>
-<text x="290.2857142857143" y="28" class="t-m t-accent" text-anchor="end">02:00</text>
+<text x="304" y="116" class="t-m t-ink2" text-anchor="middle">12</text>
+<line x1="275.2" y1="32" x2="275.2" y2="78" class="line-secret"/>
+<text x="275.2" y="28" class="t-m t-accent" text-anchor="middle">09:00</text>
 <text x="16" y="148" class="t-m t-ink2 t-sans">09:00 one tap · 14:00 lunch locks</text>
 <text x="16" y="170" class="t-m t-ink2 t-sans">15:00 reopens · 19:00 home locks</text>
-<text x="16" y="192" class="t-m t-ink2 t-sans">02:00 hard stop resets credit</text>
+<text x="16" y="192" class="t-m t-ink2 t-sans">09:00 next day: hard stop, credit resets</text>
 </svg>
       <figcaption>One workday from <a href="/how-it-works#day">How it works</a>.</figcaption>
     </figure>

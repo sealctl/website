@@ -440,7 +440,7 @@ sealctl lock         # back up, unmount volumes, wipe keys
 ```
 
 ```text
-Open · active · locks after 4 h idle · hard stop 02:00
+Open · active · locks after 4 h idle · hard stop 09:00
 dev@mbp.example.com #k7m2 · seed qHWf
 Store     7 secrets · ~/.local/share/sealctl/store/0f8c6d2e…
 Volumes   safe (APFS) mounted at /Volumes/safe · backup 12 min ago
@@ -448,11 +448,11 @@ SSH       2 keys: ed25519, github
 This month: 214 keys used, 0 requests declined, nothing written to disk.
 ```
 
-The first line says `active` while you work: you used the keyboard or mouse, or a key was used, in the last 2 minutes. Once the machine is idle, it counts down to the lock in whole minutes: `Open · locks in 3 h 47 min · hard stop 02:00`. The phone's **Machines** tab says the same: `Open · active` or `Open · locks in 3 h 47 min`.
+The first line says `active` while you work: you used the keyboard or mouse, or a key was used, in the last 2 minutes. Once the machine is idle, it counts down to the lock in whole minutes: `Open · locks in 3 h 47 min · hard stop 09:00`. The phone's **Machines** tab says the same: `Open · active` or `Open · locks in 3 h 47 min`.
 
-**When a session locks.** An Open session locks by itself when you stop working for longer than its idle allowance. The allowance starts short and grows the more you work that day, up to 4 hours at a trusted place, 1 hour without places, and 10 minutes away from your places. A minute counts as worked when you used the keyboard or mouse, or a key was used. Sleep counts as idle. The machine tells the phone when it goes idle and when you start working again.
+**When a session locks.** An Open session locks by itself when you stop working for longer than its idle allowance. The allowance starts short and grows the more you work, up to 4 hours at a trusted place, 1 hour without places, and 10 minutes away from your places. A minute counts as worked when you used the keyboard or mouse, or a key was used. Sleep counts as idle. The machine tells the phone when it goes idle and when you start working again.
 
-Every session also stops at 02:00 or 24 hours after the first approval of the day, whichever comes first, so a day begun in the morning lasts until 02:00. You can lock any machine from the phone at any time: **Machines**, the machine, **Lock now**, or **Lock all**.
+Every session also has a hard stop, 24 hours after the first approval. A day here means those 24 hours: one begun at 09:00 ends at 09:00 the next day. The session then locks, and the allowance starts short again. Locking and reopening before that keeps the allowance you built up and does not move the hard stop. You can lock any machine from the phone at any time: **Machines**, the machine, **Lock now**, or **Lock all**.
 
 ### Places {#places}
 
