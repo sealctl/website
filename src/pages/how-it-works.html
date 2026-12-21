@@ -65,11 +65,11 @@ description: The approval, a working day, the three states, places, setup, the 2
           <tr><td>14:00</td><td>Lunch outside; the phone leaves the place</td><td>Locked, credit kept</td></tr>
           <tr><td>15:00</td><td>Back at the desk</td><td>Reopens on its own, allowance 4 hours</td></tr>
           <tr><td>19:00</td><td>Go home</td><td>Locked</td></tr>
-          <tr><td>02:00</td><td>Hard stop</td><td>Credit resets</td></tr>
+          <tr><td>09:00 the next day</td><td>Hard stop, 24 hours after the first tap</td><td>Locked if still open; credit resets</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small muted">The idle allowance is 30 minutes plus 2 minutes per minute worked today, up to 4 hours at a trusted place and 10 minutes elsewhere. The hard stop is 02:00 or 24 hours after the first approval, whichever comes first. Screen lock and sleep keep the session; <code>sealctl lock</code> or Lock on the phone ends it at once.</p>
+    <p class="small muted">The idle allowance is 30 minutes plus 2 minutes per minute worked since the first approval, up to 4 hours at a trusted place and 10 minutes elsewhere. The hard stop is 24 hours after the first approval of the day: the session locks and the minutes worked start again from zero. Screen lock and sleep keep the session; <code>sealctl lock</code> or Lock on the phone ends it at once.</p>
   </section>
 
   <section class="section-tight" id="states" aria-labelledby="states-h">
@@ -91,7 +91,7 @@ description: The approval, a working day, the three states, places, setup, the 2
           <caption class="sr-only">Levels of asking</caption>
           <thead><tr><th scope="col">Level</th><th scope="col">When</th><th scope="col">You do</th></tr></thead>
           <tbody>
-            <tr><td><strong>Automatic</strong></td><td>Reopening at the place of today's first approval, with the phone on the same network as the machine and unlocked</td><td>Nothing</td></tr>
+            <tr><td><strong>Automatic</strong></td><td>Reopening at the place of the day's first approval, with the phone on the same network as the machine and unlocked</td><td>Nothing</td></tr>
             <tr><td><strong>One tap</strong></td><td>First approval of the day; reopening anywhere else; an agent's first use of a key in a repository; every use of an <code>--own-approval</code> secret</td><td>Tap the notification; a locked phone asks for its own unlock first</td></tr>
             <tr><td><strong>In the app</strong></td><td>Showing the words, changing them, typing old words, pairing, handing objects back</td><td>Face ID or a fingerprint</td></tr>
           </tbody>
